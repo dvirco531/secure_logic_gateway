@@ -28,11 +28,11 @@ pub fn validate_password(password: &str) -> Result<(), ValidationError> {
         return Err(ValidationError::InvalidPasswordLength(password.len()));
     }
 
-    if password.to_uppercase() == password {
+    if password.chars().all(|c|  c.is_ascii_uppercase()) {
         return Err(ValidationError::InvalidPasswordLittleChar);
     }
 
-    if password.to_lowercase() == password {
+    if password.chars().all(|c| c.is_ascii_lowercase()) {
         return Err(ValidationError::InvalidPasswordBigChar);
     }
 
